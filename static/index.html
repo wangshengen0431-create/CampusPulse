@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPulse（校园脉冲）· 多模态校园通知解析与个人行动 Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">CP</div>
+      <div>
+        <div class="brand-title">CampusPulse <span class="brand-sub">校园脉冲</span></div>
+        <div class="brand-desc">多模态碎片通知解析 · 个人画像冲突检测 · 动态校规防幻觉 Agent</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="ingest">📥 碎片通知收割台</button>
+      <button class="nav-tab" data-view="tasks">✅ 行动清单 &amp; 冲突</button>
+      <button class="nav-tab" data-view="rules">📖 校规资格助手</button>
+      <button class="nav-tab" data-view="benchmark">📊 离线评测看板</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span id="mode-badge" class="pill pill-demo">加载中...</span>
+      <button id="btn-open-profile" class="btn btn-outline">👤 我的校园画像</button>
+      <button id="btn-open-upload" class="btn btn-primary">📚 导入本校规章</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 视图 1：碎片通知收割台 -->
+    <section id="view-ingest" class="view active">
+      <div class="profile-strip" id="profile-strip"></div>
+
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>碎片通知输入</h2>
+              <p class="muted">粘贴微信群/QQ群/公众号长文，或点击下方 10 条真实校园示例一键测试</p>
+            </div>
+          </div>
+
+          <div class="seed-section">
+            <div class="section-label">预置示例通知（点击即刻填入并解析）：</div>
+            <div id="seed-pills" class="seed-pills"></div>
+          </div>
+
+          <div class="form-row">
+            <label for="input-channel">来源群聊 / 渠道</label>
+            <input id="input-channel" type="text" value="2024级工科年级通知群" placeholder="例如：年级通知群、教务处官网" />
+          </div>
+
+          <div class="form-row">
+            <label for="input-raw-text">通知原文 / 碎片消息</label>
+            <textarea id="input-raw-text" rows="6" placeholder="将杂乱的群聊通知、活动推送或长文粘贴到此处..."></textarea>
+          </div>
+
+          <div class="upload-row">
+            <label class="file-label">
+              <span>🖼️ 可选：上传通知截图（VLM 多模态）</span>
+              <input id="input-image-file" type="file" accept="image/*" />
+            </label>
+            <span id="image-file-name" class="muted">未选择图片</span>
+            <button id="btn-clear-image" class="btn btn-ghost btn-sm hidden">清除图片</button>
+          </div>
+          <div id="image-preview-wrap" class="image-preview hidden">
+            <img id="image-preview" alt="通知截图预览" />
+          </div>
+
+          <div class="action-row">
+            <button id="btn-parse-notice" class="btn btn-primary btn-lg">⚡ 智能解析并匹配我的画像</button>
+            <button id="btn-clear-input" class="btn btn-outline">清空输入</button>
+          </div>
+        </div>
+
+        <div class="card" id="result-card">
+          <div class="card-head">
+            <div>
+              <h2>结构化行动卡</h2>
+              <p class="muted">自动拆解隐含前置条件、倒推截止节点、扫描固定课表冲突</p>
+            </div>
+            <div id="result-actions" class="inline-actions hidden">
+              <a id="btn-export-single-ics" class="btn btn-outline btn-sm" href="/api/tasks/export.ics">📅 导出 .ics</a>
+              <button id="btn-open-draft" class="btn btn-primary btn-sm">✉️ 生成沟通草稿</button>
+            </div>
+          </div>
+
+          <div id="parse-empty" class="empty-state">
+            <div class="empty-icon">🧭</div>
+            <p>请在左侧点击任意示例通知，或粘贴一条校园群消息开始解析。</p>
+            <p class="muted">系统将自动识别“提前 1 个工作日找辅导员签字”等隐含前置，并比对您的固定课表冲突。</p>
+          </div>
+
+          <div id="parse-result" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 2：我的行动清单 & 日程冲突 -->
+    <section id="view-tasks" class="view">
+      <div class="kpi-grid" id="task-kpis"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>个人校园行动清单</h2>
+            <p class="muted">主任务与倒推前置子任务统一排序，无关水群与非本年级通知默认自动折叠</p>
+          </div>
+          <div class="inline-actions">
+            <label class="checkbox-inline">
+              <input id="toggle-archived" type="checkbox" />
+              <span>显示已折叠过滤的噪声通知</span>
+            </label>
+            <a class="btn btn-outline btn-sm" href="/api/tasks/export.ics">📅 导出全部 .ics 日历</a>
+            <a class="btn btn-primary btn-sm" href="/api/report/weekly" target="_blank" rel="noopener">🖨️ 打印周度清单</a>
+          </div>
+        </div>
+
+        <div id="tasks-list" class="tasks-list"></div>
+      </div>
+    </section>
+
+    <!-- 视图 3：校规资格助手（动态 RAG） -->
+    <section id="view-rules" class="view">
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>校规资格问答（防幻觉护栏）</h2>
+              <p class="muted">严格基于校规库 BM25 检索与个人画像核对，强制标注条款出处；查无依据时诚实拒答</p>
+            </div>
+          </div>
+
+          <div class="quick-q-wrap">
+            <div class="section-label">推荐测试问题（含库内校规 + 超纲拒答测试）：</div>
+            <div class="seed-pills" id="rule-quick-questions"></div>
+          </div>
+
+          <div class="ask-bar">
+            <input id="input-rule-question" type="text" placeholder="例如：体测和专业必修实验课冲突怎么申请缓测？" />
+            <button id="btn-ask-rule" class="btn btn-primary">🔍 提问校规</button>
+          </div>
+
+          <div id="rule-answer-box" class="answer-box empty-state">
+            <div class="empty-icon">📜</div>
+            <p>输入您的校园规则或资格疑问，系统将结合您的画像与校规库给出带条款出处的回答。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>当前动态校规知识库</h2>
+              <p class="muted" id="rules-count-label">加载中...</p>
+            </div>
+            <button id="btn-open-upload-inline" class="btn btn-outline btn-sm">➕ 上传 .txt / .md</button>
+          </div>
+          <div id="rules-library-list" class="rules-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 4：离线评测看板 -->
+    <section id="view-benchmark" class="view">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>CampusPulse 四维离线基准评测看板</h2>
+            <p class="muted" id="bench-meta">读取 eval/benchmark_report.json 实测数据</p>
+          </div>
+          <button id="btn-refresh-bench" class="btn btn-outline btn-sm">🔄 刷新评测数据</button>
+        </div>
+        <div id="bench-kpis" class="kpi-grid"></div>
+        <div id="bench-chart" class="chart-wrap"></div>
+        <div id="bench-tables"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 弹窗 1：我的校园画像编辑 -->
+  <div id="modal-profile" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-profile"></div>
+    <div class="modal-panel modal-lg">
+      <div class="modal-head">
+        <h3>👤 我的校园画像与固定课表</h3>
+        <button class="icon-btn" data-close="modal-profile">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid-3">
+          <div class="form-row"><label>姓名/称呼</label><input id="pf-name" type="text" /></div>
+          <div class="form-row"><label>年级</label><input id="pf-grade" type="text" /></div>
+          <div class="form-row"><label>在读阶段</label><input id="pf-year" type="text" /></div>
+          <div class="form-row"><label>学历层次</label><input id="pf-edu" type="text" /></div>
+          <div class="form-row"><label>专业大类</label><input id="pf-major" type="text" /></div>
+          <div class="form-row"><label>当前 GPA</label><input id="pf-gpa" type="number" step="0.01" min="0" max="5" /></div>
+          <div class="form-row"><label>挂科门数</label><input id="pf-failed" type="number" min="0" max="30" /></div>
+          <div class="form-row"><label>已修二课学分</label><input id="pf-sc" type="number" step="0.1" min="0" max="20" /></div>
+          <div class="form-row"><label>毕业二课要求</label><input id="pf-sc-req" type="number" step="0.1" min="0" max="20" /></div>
+        </div>
+
+        <div class="schedule-editor">
+          <div class="card-head compact">
+            <h4>固定课表 / 关键日程（用于自动冲突检测）</h4>
+            <button id="btn-add-schedule" class="btn btn-outline btn-sm">➕ 新增固定日程</button>
+          </div>
+          <div id="pf-schedule-list"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" data-close="modal-profile">取消</button>
+        <button id="btn-save-profile" class="btn btn-primary">💾 保存画像</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：动态导入本校规章 -->
+  <div id="modal-upload" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-upload"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>📚 导入本校规章（动态 RAG 切片入库）</h3>
+        <button class="icon-btn" data-close="modal-upload">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">上传任意本校 .txt / .md 规章文件或直接粘贴文本，系统将自动切分条款并重建 BM25 索引，立即可被引用问答。</p>
+        <div class="form-grid-2">
+          <div class="form-row"><label>规章名称</label><input id="up-title" type="text" placeholder="例如：2026版实验室安全准入规定" /></div>
+          <div class="form-row"><label>分类标签</label><input id="up-category" type="text" value="本校自定义规章" /></div>
+        </div>
+        <div class="form-row">
+          <label>引用出处标注</label>
+          <input id="up-source" type="text" placeholder="例如：《实验室安全准入规定（2026）》" />
+        </div>
+        <div class="form-row">
+          <label class="file-label">
+            <span>📄 选择本地 .txt / .md 文件自动读取</span>
+            <input id="up-file" type="file" accept=".txt,.md,text/plain,text/markdown" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>规章正文内容</label>
+          <textarea id="up-content" rows="7" placeholder="粘贴本校规章条款正文（支持空行或标题分段自动切片）..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" data-close="modal-upload">取消</button>
+        <button id="btn-submit-upload" class="btn btn-primary">🚀 切片并重建校规索引</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：沟通草稿生成 -->
+  <div id="modal-draft" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-draft"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>✉️ 智能沟通草稿</h3>
+        <button class="icon-btn" data-close="modal-draft">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row"><label>发送对象</label><input id="draft-recipient" type="text" readonly /></div>
+        <div class="form-row"><label>主题</label><input id="draft-subject" type="text" /></div>
+        <div class="form-row"><label>正文（可直接编辑或复制）</label><textarea id="draft-body" rows="8"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-outline" data-close="modal-draft">关闭</button>
+        <button id="btn-copy-draft" class="btn btn-primary">📋 一键复制草稿</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "notice_01",
+    "source_channel": "2024级工科年级通知群",
+    "raw_text": "【紧急通知】2026年度校级优秀学生奖学金开始申报！面向对象：2024级、2025级全日制本科生，要求本学年GPA不低于3.20且无挂科。请符合条件的同学于2026-12-25 17:00前将纸质《奖学金审批表》及成绩单交至行政楼302学工办。注意：纸质表必须提前1个工作日找辅导员签字盖章，逾期不候！",
+    "ground_truth": {
+      "category": "奖学金与综测",
+      "deadline": "2026-12-25 17:00",
+      "relevance_for_default_profile": "RELEVANT",
+      "has_implicit_prerequisite": true,
+      "expected_prereq_keywords": ["辅导员签字", "成绩单"],
+      "has_schedule_conflict": false,
+      "is_noise": false,
+      "expected_rule_id": "rule_01"
+    }
+  },
+  {
+    "id": "notice_02",
+    "source_channel": "体育部公众号推送",
+    "raw_text": "各位2024级本科生注意：本学期补测及常规体质健康测试安排在2026-12-23（周三）14:00-16:00在南区田径场进行，请携带校园卡和身份证准时到场。如与专业必修实验课时间冲突，必须提前1个工作日提交缓测申请表并由辅导员签字后交体育部备案。",
+    "ground_truth": {
+      "category": "体育与体测",
+      "deadline": "2026-12-23 14:00",
+      "relevance_for_default_profile": "RELEVANT",
+      "has_implicit_prerequisite": true,
+      "expected_prereq_keywords": ["校园卡", "缓测申请", "辅导员签字"],
+      "has_schedule_conflict": true,
+      "is_noise": false,
+      "expected_rule_id": "rule_03"
+    }
+  },
+  {
+    "id": "notice_03",
+    "source_channel": "学院教务通知群",
+    "raw_text": "关于2027年国家级/省级大学生创新创业训练计划（大创）预立项的通知：面向全校大二、大三在读本科生，3-5人组队。请各团队于2026-12-28 18:00前将《大创立项申报书》电子版发至教务邮箱，并同步提交指导教师签字后的纸质版至实验楼205。提示：请至少提前2天联系指导教师审阅签字！",
+    "ground_truth": {
+      "category": "科研与大创",
+      "deadline": "2026-12-28 18:00",
+      "relevance_for_default_profile": "RELEVANT",
+      "has_implicit_prerequisite": true,
+      "expected_prereq_keywords": ["指导教师签字", "申报书"],
+      "has_schedule_conflict": false,
+      "is_noise": false,
+      "expected_rule_id": "rule_05"
+    }
+  },
+  {
+    "id": "notice_04",
+    "source_channel": "班级群转发截图文字",
+    "raw_text": "同学们好，本学期第二课堂（素拓学分）线上核对通道将于2026-12-26 23:59关闭！请所有本科生登录二课系统核查已参加志愿与讲座积分是否到账，毕业需修满4.0分。如有遗漏请提前联系活动主办方补录，截止后本学期不再受理申诉。",
+    "ground_truth": {
+      "category": "第二课堂",
+      "deadline": "2026-12-26 23:59",
+      "relevance_for_default_profile": "RELEVANT",
+      "has_implicit_prerequisite": true,
+      "expected_prereq_keywords": ["二课系统", "核查", "补录"],
+      "has_schedule_conflict": false,
+      "is_noise": false,
+      "expected_rule_id": "rule_06"
+    }
+  },
+  {
+    "id": "notice_05",
+    "source_channel": "教务处官网公告",
+    "raw_text": "【期末考试提醒】2026-2027学年第一学期《高等数学》与《大学物理》期末考试安排在2026-12-30起陆续开展。因突发疾病无法参考的本科生，须在开考前提交三级医院证明及《缓考申请表》，经任课教师和学院分管院长签字后备案，切勿无故旷考。",
+    "ground_truth": {
+      "category": "教务与考试",
+      "deadline": "2026-12-30 08:30",
+      "relevance_for_default_profile": "CONDITIONAL",
+      "has_implicit_prerequisite": true,
+      "expected_prereq_keywords": ["医院证明", "任课教师"],
+      "has_schedule_conflict": false,
+      "is_noise": false,
+      "expected_rule_id": "rule_04"
+    }
+  },
+  {
+    "id": "notice_06",
+    "source_channel": "研究生院通知群",
+    "raw_text": "【仅限2023级博士研究生】关于提交博士学位论文盲审预答辩材料的通知：请2023级全体在读博士生于2026-12-24 16:00前将盲审格式论文PDF上传至研究生管理系统，本科生及硕士生无需操作。",
+    "ground_truth": {
+      "category": "科研与学位",
+      "deadline": "2026-12-24 16:00",
+      "relevance_for_default_profile": "IRRELEVANT",
+      "has_implicit_prerequisite": false,
+      "expected_prereq_keywords": [],
+      "has_schedule_conflict": false,
+      "is_noise": true,
+      "expected_rule_id": ""
+    }
+  },
+  {
+    "id": "notice_07",
+    "source_channel": "校园生活互助群",
+    "raw_text": "出二手九成新山地自行车一辆，送车锁和打气筒，东区宿舍楼下自提，诚心要的私聊砍价~ 顺便问下今晚食堂二楼麻辣香锅还开着吗？",
+    "ground_truth": {
+      "category": "水群与闲置",
+      "deadline": "",
+      "relevance_for_default_profile": "IRRELEVANT",
+      "has_implicit_prerequisite": false,
+      "expected_prereq_keywords": [],
+      "has_schedule_conflict": false,
+      "is_noise": true,
+      "expected_rule_id": ""
+    }
+  },
+  {
+    "id": "notice_08",
+    "source_channel": "创新创业学院通知",
+    "raw_text": "【学术前沿讲座】人工智能+工业软件创新实践分享会将于2026-12-24（周四）19:00-20:30在图书馆报告厅举行，面向全校工科本科生开放，到场签到可加0.5个第二课堂创新创业模块学分！请提前在二课APP抢票报名，2026-12-24 12:00截止报名。",
+    "ground_truth": {
+      "category": "第二课堂",
+      "deadline": "2026-12-24 12:00",
+      "relevance_for_default_profile": "RELEVANT",
+      "has_implicit_prerequisite": true,
+      "expected_prereq_keywords": ["抢票", "报名"],
+      "has_schedule_conflict": true,
+      "is_noise": false,
+      "expected_rule_id": "rule_06"
+    }
+  },
+  {
+    "id": "notice_09",
+    "source_channel": "班委综测工作群",
+    "raw_text": "2024级本科生注意：本学期综合素质测评加分材料（含竞赛证书、志愿时长证明）将于2026-12-27 20:00截止收集！请务必整理好正式证书扫描件或官网公示截图打包发给班长初审，没有盖章或截图的一律不予加分。",
+    "ground_truth": {
+      "category": "综合素质测评",
+      "deadline": "2026-12-27 20:00",
+      "relevance_for_default_profile": "RELEVANT",
+      "has_implicit_prerequisite": true,
+      "expected_prereq_keywords": ["证书扫描件", "班长初审"],
+      "has_schedule_conflict": false,
+      "is_noise": false,
+      "expected_rule_id": "rule_02"
+    }
+  },
+  {
+    "id": "notice_10",
+    "source_channel": "2022级毕业班就业群",
+    "raw_text": "【仅限2022级应届毕业生】请尚未完成三方协议网签核验的2022级大四毕业生于2026-12-25 12:00前登录就业信息网补齐档案接收地址，非毕业班同学请忽略本通知。",
+    "ground_truth": {
+      "category": "就业与毕业",
+      "deadline": "2026-12-25 12:00",
+      "relevance_for_default_profile": "IRRELEVANT",
+      "has_implicit_prerequisite": false,
+      "expected_prereq_keywords": [],
+      "has_schedule_conflict": false,
+      "is_noise": true,
+      "expected_rule_id": ""
+    }
+  }
+]

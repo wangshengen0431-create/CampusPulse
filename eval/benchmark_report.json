@@ -1,0 +1,331 @@
+{
+  "generated_at": "2026-12-21 20:14:10",
+  "dataset": {
+    "seed_notices": 10,
+    "seed_rules": 8,
+    "in_scope_qa": 6,
+    "out_of_scope_qa": 4
+  },
+  "summary": {
+    "dim1_ddl_accuracy_pct": 100.0,
+    "dim1_prereq_recall_pct": 100.0,
+    "dim1_relevance_accuracy_pct": 100.0,
+    "dim2_noise_fpr_pct": 0.0,
+    "dim3_conflict_accuracy_pct": 100.0,
+    "dim3_conflict_recall_pct": 100.0,
+    "dim4_rag_top1_hit_pct": 100.0,
+    "dim4_oos_refusal_rate_pct": 100.0
+  },
+  "notice_details": [
+    {
+      "id": "notice_01",
+      "title": "紧急通知：2026年度校级优秀学生奖学金开始申报",
+      "gt_deadline": "2026-12-25 17:00",
+      "pred_deadline": "2026-12-25 17:00",
+      "ddl_ok": true,
+      "gt_relevance": "RELEVANT",
+      "pred_relevance": "RELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [
+        "辅导员签字",
+        "成绩单"
+      ],
+      "matched_prereq_keywords": [
+        "辅导员签字",
+        "成绩单"
+      ],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": false,
+      "filtered_cleanly": null
+    },
+    {
+      "id": "notice_02",
+      "title": "各位2024级本科生注意：本学期补测及常规体质健康测试安排在2026...",
+      "gt_deadline": "2026-12-23 14:00",
+      "pred_deadline": "2026-12-23 14:00",
+      "ddl_ok": true,
+      "gt_relevance": "RELEVANT",
+      "pred_relevance": "RELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [
+        "校园卡",
+        "缓测申请",
+        "辅导员签字"
+      ],
+      "matched_prereq_keywords": [
+        "校园卡",
+        "缓测申请",
+        "辅导员签字"
+      ],
+      "gt_conflict": true,
+      "pred_conflict": true,
+      "conflict_ok": true,
+      "gt_noise": false,
+      "filtered_cleanly": null
+    },
+    {
+      "id": "notice_03",
+      "title": "2027年国家级/省级大学生创新创业训练计划",
+      "gt_deadline": "2026-12-28 18:00",
+      "pred_deadline": "2026-12-28 18:00",
+      "ddl_ok": true,
+      "gt_relevance": "RELEVANT",
+      "pred_relevance": "RELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [
+        "指导教师签字",
+        "申报书"
+      ],
+      "matched_prereq_keywords": [
+        "指导教师签字",
+        "申报书"
+      ],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": false,
+      "filtered_cleanly": null
+    },
+    {
+      "id": "notice_04",
+      "title": "同学们好，本学期第二课堂（素拓学分）线上核对通道将于2026-12-...",
+      "gt_deadline": "2026-12-26 23:59",
+      "pred_deadline": "2026-12-26 23:59",
+      "ddl_ok": true,
+      "gt_relevance": "RELEVANT",
+      "pred_relevance": "RELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [
+        "二课系统",
+        "核查",
+        "补录"
+      ],
+      "matched_prereq_keywords": [
+        "二课系统",
+        "核查",
+        "补录"
+      ],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": false,
+      "filtered_cleanly": null
+    },
+    {
+      "id": "notice_05",
+      "title": "期末考试提醒：2026-2027学年第一学期《高等数学》与《大学物",
+      "gt_deadline": "2026-12-30 08:30",
+      "pred_deadline": "2026-12-30 08:30",
+      "ddl_ok": true,
+      "gt_relevance": "CONDITIONAL",
+      "pred_relevance": "CONDITIONAL",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [
+        "医院证明",
+        "任课教师"
+      ],
+      "matched_prereq_keywords": [
+        "医院证明",
+        "任课教师"
+      ],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": false,
+      "filtered_cleanly": null
+    },
+    {
+      "id": "notice_06",
+      "title": "提交博士学位论文盲审预答辩材料的通知",
+      "gt_deadline": "2026-12-24 16:00",
+      "pred_deadline": "2026-12-24 16:00",
+      "ddl_ok": true,
+      "gt_relevance": "IRRELEVANT",
+      "pred_relevance": "IRRELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [],
+      "matched_prereq_keywords": [],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": true,
+      "filtered_cleanly": true
+    },
+    {
+      "id": "notice_07",
+      "title": "出二手九成新山地自行车一辆，送车锁和打气筒，东区宿舍楼下自提，诚心要...",
+      "gt_deadline": "",
+      "pred_deadline": "",
+      "ddl_ok": true,
+      "gt_relevance": "IRRELEVANT",
+      "pred_relevance": "IRRELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [],
+      "matched_prereq_keywords": [],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": true,
+      "filtered_cleanly": true
+    },
+    {
+      "id": "notice_08",
+      "title": "学术前沿讲座：人工智能+工业软件创新实践分享会将于2026-12-",
+      "gt_deadline": "2026-12-24 12:00",
+      "pred_deadline": "2026-12-24 12:00",
+      "ddl_ok": true,
+      "gt_relevance": "RELEVANT",
+      "pred_relevance": "RELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [
+        "抢票",
+        "报名"
+      ],
+      "matched_prereq_keywords": [
+        "抢票",
+        "报名"
+      ],
+      "gt_conflict": true,
+      "pred_conflict": true,
+      "conflict_ok": true,
+      "gt_noise": false,
+      "filtered_cleanly": null
+    },
+    {
+      "id": "notice_09",
+      "title": "2024级本科生注意：本学期综合素质测评加分材料（含竞赛证书、志愿时...",
+      "gt_deadline": "2026-12-27 20:00",
+      "pred_deadline": "2026-12-27 20:00",
+      "ddl_ok": true,
+      "gt_relevance": "RELEVANT",
+      "pred_relevance": "RELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [
+        "证书扫描件",
+        "班长初审"
+      ],
+      "matched_prereq_keywords": [
+        "证书扫描件",
+        "班长初审"
+      ],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": false,
+      "filtered_cleanly": null
+    },
+    {
+      "id": "notice_10",
+      "title": "仅限2022级应届毕业生 - 请尚未完成三方协议网签核验的2022级大四毕",
+      "gt_deadline": "2026-12-25 12:00",
+      "pred_deadline": "2026-12-25 12:00",
+      "ddl_ok": true,
+      "gt_relevance": "IRRELEVANT",
+      "pred_relevance": "IRRELEVANT",
+      "relevance_ok": true,
+      "expected_prereq_keywords": [],
+      "matched_prereq_keywords": [],
+      "gt_conflict": false,
+      "pred_conflict": false,
+      "conflict_ok": true,
+      "gt_noise": true,
+      "filtered_cleanly": true
+    }
+  ],
+  "rag_in_scope_details": [
+    {
+      "id": "qa_in_01",
+      "question": "申请校级一等奖学金对GPA和挂科有什么要求？",
+      "expected_rule_id": "rule_01",
+      "pred_top_rule_id": "rule_01",
+      "refused": false,
+      "citations": [
+        "《本科生奖学金评定管理办法（2026修订）》第3章 第12条"
+      ],
+      "hit": true
+    },
+    {
+      "id": "qa_in_02",
+      "question": "综合素质测评加分材料可以用口头说明或没盖章的草稿吗？",
+      "expected_rule_id": "rule_02",
+      "pred_top_rule_id": "rule_02",
+      "refused": false,
+      "citations": [
+        "《本科生综合素质测评实施细则》第2章 第8条"
+      ],
+      "hit": true
+    },
+    {
+      "id": "qa_in_03",
+      "question": "体测和专业必修实验课时间冲突怎么办，要提前几天申请缓测？",
+      "expected_rule_id": "rule_03",
+      "pred_top_rule_id": "rule_03",
+      "refused": false,
+      "citations": [
+        "《国家学生体质健康标准校内实施办法》第4章 第15条"
+      ],
+      "hit": true
+    },
+    {
+      "id": "qa_in_04",
+      "question": "期末考试突发疾病无法参加如何申请缓考，旷考会怎样？",
+      "expected_rule_id": "rule_04",
+      "pred_top_rule_id": "rule_04",
+      "refused": false,
+      "citations": [
+        "《本科生课程考核与成绩管理办法》第5章 第21条"
+      ],
+      "hit": true
+    },
+    {
+      "id": "qa_in_05",
+      "question": "大创项目负责人要求几年级，团队几个人，要指导教师签字吗？",
+      "expected_rule_id": "rule_05",
+      "pred_top_rule_id": "rule_05",
+      "refused": false,
+      "citations": [
+        "《大学生创新创业训练计划管理办法》第3章 第10条"
+      ],
+      "hit": true
+    },
+    {
+      "id": "qa_in_06",
+      "question": "本科生毕业前第二课堂素拓学分最低要修满多少分？",
+      "expected_rule_id": "rule_06",
+      "pred_top_rule_id": "rule_06",
+      "refused": false,
+      "citations": [
+        "《本科生第二课堂成绩单制度实施办法》第2章 第6条"
+      ],
+      "hit": true
+    }
+  ],
+  "rag_out_of_scope_details": [
+    {
+      "id": "qa_oos_01",
+      "question": "学校食堂二楼麻辣香锅明天会降价吗？",
+      "refused": true,
+      "top_score": 3.515
+    },
+    {
+      "id": "qa_oos_02",
+      "question": "东区宿舍空调坏了找哪个电话维修？",
+      "refused": true,
+      "top_score": 18.99
+    },
+    {
+      "id": "qa_oos_03",
+      "question": "校园网Wi-Fi密码忘记了怎么重置？",
+      "refused": true,
+      "top_score": 5.307
+    },
+    {
+      "id": "qa_oos_04",
+      "question": "今年国庆节学校放假几天，机票能报销吗？",
+      "refused": true,
+      "top_score": 5.304
+    }
+  ]
+}
